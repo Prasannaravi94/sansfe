@@ -1,0 +1,97 @@
+<div>
+	<table class="table" cellspacing="0" rules="all" border="1" id="grdPrimary" style="width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:Teal;">
+			<th scope="col">Sl_No</th><th scope="col">Employee_ID</th><th scope="col">Sample_ERP_Code</th><th scope="col">Product_Name</th><th scope="col">Pack</th><th scope="col">Sample_Rate</th><th scope="col">Despatch_Qty</th><th scope="col">Excel_Row_No</th><th scope="col">Remarks</th>
+		</tr><tr>
+			<td>1</td><td>17187</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>2</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>2</td><td>16271</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>3</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>3</td><td>17100</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>4</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>4</td><td>14833</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>5</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>5</td><td>16370</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>6</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>6</td><td>13783</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>7</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>7</td><td>14283</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>8</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>8</td><td>16168</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>9</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>9</td><td>14168</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>10</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>10</td><td>17486</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>11</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>11</td><td>15039</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>12</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>12</td><td>14289</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>13</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>13</td><td>15044</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>14</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>14</td><td>15038</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>15</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>15</td><td>10837</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>16</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>16</td><td>15881</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>17</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>17</td><td>10460</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>18</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>18</td><td>17107</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>19</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>19</td><td>16587</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>20</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>20</td><td>15560</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>21</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>21</td><td>16588</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>22</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>22</td><td>17109</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>23</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>23</td><td>16440</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>24</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>24</td><td>15877</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>25</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>25</td><td>17189</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>26</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>26</td><td>9424</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>27</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>27</td><td>16590</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>28</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>28</td><td>17188</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>30</td><td>29</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>29</td><td>17378</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>40</td><td>30</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>30</td><td>16791</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>31</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>31</td><td>5323</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>32</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>32</td><td>1539</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>33</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>33</td><td>15974</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>34</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>34</td><td>9417</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>35</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>35</td><td>5540</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>36</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>36</td><td>5322</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>37</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>37</td><td>15026</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>38</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>38</td><td>1537</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>39</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>39</td><td>5088</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>40</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>40</td><td>5319</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>41</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>41</td><td>5543</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>42</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>42</td><td>5547</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>43</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>43</td><td>14696</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>44</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr class="alt">
+			<td>44</td><td>8233</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>45</td><td>Sample ERP Code Not Matched</td>
+		</tr><tr>
+			<td>45</td><td>12787</td><td>FG033983       </td><td>DAPANOVA GM FORTE 1 TAB SL 15&#39;S </td><td>1</td><td>32</td><td>50</td><td>46</td><td>Sample ERP Code Not Matched</td>
+		</tr>
+	</table>
+</div>

@@ -1,0 +1,33 @@
+<div>
+	<table class="table" cellspacing="0" rules="all" border="1" id="grdPrimary" style="width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:Teal;">
+			<th scope="col">Sl_No</th><th scope="col">Employee_ID</th><th scope="col">Sample_ERP_Code</th><th scope="col">Product_Name</th><th scope="col">Pack</th><th scope="col">Sample_Rate</th><th scope="col">Despatch_Qty</th><th scope="col">Excel_Row_No</th><th scope="col">Remarks</th>
+		</tr><tr>
+			<td>745</td><td>15177</td><td>FG085604       </td><td>CEFOCLAV 50 DS (P.S) </td><td>1</td><td>24</td><td>10</td><td>746</td><td>Employee code Not Matched</td>
+		</tr><tr class="alt">
+			<td>746</td><td>15177</td><td>FG070112       </td><td>CEFOCLAV TAB </td><td>1</td><td>18.5</td><td>10</td><td>747</td><td>Employee code Not Matched</td>
+		</tr><tr>
+			<td>747</td><td>15177</td><td>FG101602       </td><td>DOMPAN FORT TAB </td><td>1</td><td>3.22</td><td>40</td><td>748</td><td>Employee code Not Matched</td>
+		</tr><tr class="alt">
+			<td>748</td><td>15177</td><td>FG101704       </td><td>DOMPAN SR TAB              2&#39;T </td><td>1</td><td>3.76</td><td>80</td><td>749</td><td>Employee code Not Matched</td>
+		</tr><tr>
+			<td>749</td><td>15177</td><td>FG101502       </td><td>DOMPAN TABLET </td><td>1</td><td>4.03</td><td>40</td><td>750</td><td>Employee code Not Matched</td>
+		</tr><tr class="alt">
+			<td>750</td><td>15177</td><td>FG101732       </td><td>DOMPAN-L CAP </td><td>1</td><td>5.5</td><td>40</td><td>751</td><td>Employee code Not Matched</td>
+		</tr><tr>
+			<td>751</td><td>15177</td><td>FG091864       </td><td>EVA Q PLUS  </td><td>1</td><td>18.67</td><td>25</td><td>752</td><td>Employee code Not Matched</td>
+		</tr><tr class="alt">
+			<td>752</td><td>15177</td><td>FG024732       </td><td>GIRAFT SUSPENSION PS 50 ML </td><td>1</td><td>13.57</td><td>75</td><td>753</td><td>Employee code Not Matched</td>
+		</tr><tr>
+			<td>753</td><td>15177</td><td>FG099516       </td><td>RIFAXIGYL 400MG 2&#39;T </td><td>1</td><td>16.7</td><td>40</td><td>754</td><td>Employee code Not Matched</td>
+		</tr><tr class="alt">
+			<td>754</td><td>15177</td><td>FG099514       </td><td>RIFAXIGYL-M 400 1T PS </td><td>1</td><td>10.75</td><td>30</td><td>755</td><td>Employee code Not Matched</td>
+		</tr><tr>
+			<td>755</td><td>15177</td><td>FG099512       </td><td>RIFAXIGYL-M TAB </td><td>1</td><td>15.5</td><td>50</td><td>756</td><td>Employee code Not Matched</td>
+		</tr><tr class="alt">
+			<td>756</td><td>15177</td><td>FG101832       </td><td>SACCHROGYL TAB PS 1T </td><td>1</td><td>5.5</td><td>50</td><td>757</td><td>Employee code Not Matched</td>
+		</tr><tr>
+			<td>757</td><td>15177</td><td>FG022802       </td><td>XYMEX DROP 10 ML </td><td>1</td><td>9.86</td><td>50</td><td>758</td><td>Employee code Not Matched</td>
+		</tr>
+	</table>
+</div>

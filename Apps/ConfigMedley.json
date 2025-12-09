@@ -1,0 +1,40 @@
+[
+	{
+		"key": "MED1975",
+		"config": {
+			"weburl": "http://app.sansfe.in/",
+			"iosurl": "server/db_native.php?axn=",
+			"syncurl": "api/api_pharma?",
+			"sfeurl": "server/db_native_app.php?axn=",
+			"vCardUrl": "Visiting_Card/",
+			"mailPath": "MasterFiles/Mails/Attachment/",
+			"uploadPath": "SFM/medUpDt/",
+			"optionFiles": "MasterFiles/Options/Files/",
+			"division": "1",
+			"logoimg": "Apps/eDetCompImg/MED1918IC.jpg",
+			"AppType": "2",
+			"mediaPath": "MasterFiles/media_recorder/",
+			"PDpath": "",
+			"reportPath": "/MasterFiles/Dashboard_Menu.aspx?"
+		}
+	},
+	{
+		"key": "MED1970",
+		"config": {
+			"weburl": "http://app.sansfe.in/",
+			"iosurl": "server/db_native.php?axn=",
+			"syncurl": "api/api_pharma?",
+			"sfeurl": "server/db_native_app_testee.php?axn=",
+			"vCardUrl": "Visiting_Card/",
+			"mailPath": "MasterFiles/Mails/Attachment/",
+			"uploadPath": "SFM/medUpDt/",
+			"optionFiles": "MasterFiles/Options/Files/",
+			"division": "1",
+			"logoimg": "Apps/eDetCompImg/MED1918IC.jpg",
+			"AppType": "2",
+			"mediaPath": "MasterFiles/media_recorder/",
+			"PDpath": "",
+			"reportPath": "/MasterFiles/Dashboard_Menu.aspx?"
+		}
+	}
+]

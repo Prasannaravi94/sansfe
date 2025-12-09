@@ -1,0 +1,13 @@
+<div>
+	<table class="table" cellspacing="0" rules="all" border="1" id="grdPrimary" style="width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:Teal;">
+			<th scope="col">Sl_No</th><th scope="col">Employee_ID</th><th scope="col">Input_Code</th><th scope="col">Input_Name</th><th scope="col">Pack</th><th scope="col">Input_Rate</th><th scope="col">Input_Qty</th><th scope="col">Excel_Row_No</th><th scope="col">Remarks</th>
+		</tr><tr>
+			<td>122</td><td>16636</td><td>ON025          </td><td>OSTEOKARE NEURO CAMP KIT </td><td>1</td><td>355</td><td>15</td><td>109</td><td>Employee ID Not Matched</td>
+		</tr><tr class="alt">
+			<td>159</td><td>17399</td><td>ON025          </td><td>OSTEOKARE NEURO CAMP KIT </td><td>1</td><td>355</td><td>15</td><td>146</td><td>Employee ID Not Matched</td>
+		</tr><tr>
+			<td>180</td><td>17702</td><td>ON025          </td><td>OSTEOKARE NEURO CAMP KIT </td><td>1</td><td>355</td><td>10</td><td>167</td><td>Employee ID Not Matched</td>
+		</tr>
+	</table>
+</div>

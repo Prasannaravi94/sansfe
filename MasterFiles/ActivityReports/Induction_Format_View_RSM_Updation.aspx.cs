@@ -1,0 +1,364 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using Bus_EReport;
+using System.IO;
+using System.Configuration;
+using System.Data.SqlClient;
+using AjaxControlToolkit;
+public partial class MasterFiles_ActivityReports_Induction_Format_View_RSM_Updation : System.Web.UI.Page
+{
+    DataSet dsSalesForce = new DataSet();
+    DataSet dsListedDR = null;
+    string Sf_Code = string.Empty;
+    string Sf_Name = string.Empty;
+    string Sf_Name1 = string.Empty;
+    string div_code = string.Empty;
+    string Sf_Type = string.Empty;
+    string var = string.Empty;
+    int request_type = -1;
+    DataSet dsAdminSetup = null;
+    DataSet dsAdminSetup1 = null;
+    DataSet dsAdminSetup2 = null;
+    string Created_Date = string.Empty;
+    string Updated_Date = string.Empty;
+    string Trans_Date = string.Empty;
+    string Trans_Month = string.Empty;
+    string Trans_Year = string.Empty;
+    string MGR_Code = string.Empty;
+    string MGR_Name = string.Empty;
+    string sf_desig = string.Empty;
+    string sf_hq = string.Empty;
+    string emp_id = string.Empty;
+    protected void Page_Load(object sender, EventArgs e)
+    {
+            Sf_Code = Session["Sf_Code"].ToString();
+        Sf_Name = Session["Sf_name"].ToString();
+        sf_desig = Session["Designation_Short_Name"].ToString();
+        sf_hq = Session["sf_hq"].ToString();
+        //emp_id = Session["sf_emp_id"].ToString();
+        div_code = Session["div_code"].ToString();  
+           Sf_Type = Session["Sf_Type"].ToString();
+         Sf_Name1 = Sf_Name + " - " + sf_desig + " - " + sf_hq ;
+            if (!Page.IsPostBack)
+            {
+                if (Session["Sf_Type"].ToString() == "1")
+                {
+                    UserControl_MR_Menu c1 =
+                    (UserControl_MR_Menu)LoadControl("~/UserControl/MR_Menu.ascx");
+                    Divid.Controls.Add(c1);
+                    c1.FindControl("btnBack").Visible = false;
+                    c1.Title = Page.Title;
+
+                    
+                }
+                else if (Session["Sf_Type"].ToString() == "2")
+                {
+                    UserControl_MGR_TP_Menu c1 =
+                   (UserControl_MGR_TP_Menu)LoadControl("~/UserControl/MGR_TP_Menu.ascx");
+
+                    Divid.Controls.Add(c1);
+                    c1.FindControl("btnBack").Visible = false;
+                    c1.Title = Page.Title;
+                txt_date.Text = DateTime.Now.ToShortDateString();
+                table2.Visible = false;
+                tblrateTm.Visible = false;
+                tblupdaterateTm.Visible = false;
+                btnsave.Visible = false;
+                FillMRManagers();
+                SalesForce sf = new SalesForce();
+                // DataTable aa = sf.sales_coaching(ddlFieldForce.SelectedValue.ToString());
+                getmonth_year();
+            }
+                
+
+            }
+            else
+            {
+                if (Session["Sf_Type"].ToString() == "1")
+                {
+                    UserControl_MR_Menu c1 =
+                    (UserControl_MR_Menu)LoadControl("~/UserControl/MR_Menu.ascx");
+                    Divid.Controls.Add(c1);
+                    c1.FindControl("btnBack").Visible = false;
+                    c1.Title = Page.Title;
+                }
+                else if (Session["Sf_Type"].ToString() == "2")
+                {
+                    UserControl_MGR_TP_Menu c1 =
+                   (UserControl_MGR_TP_Menu)LoadControl("~/UserControl/MGR_TP_Menu.ascx");
+                    Divid.Controls.Add(c1);
+                    c1.FindControl("btnBack").Visible = false;
+                    c1.Title = Page.Title;
+                }
+            }
+        
+    }
+    protected void btn_go_Click(object sender, EventArgs e)
+    {
+        //DataSet dscoach = null;
+        AdminSetup ds = new AdminSetup();
+
+
+        dsAdminSetup = ds.FetchCoachingrsmupdate(ddlFieldForce.SelectedValue, ddlmonth.SelectedValue, ddlyear.SelectedValue, div_code);
+        dsAdminSetup1 = ds.FetchCoachingrsmupdate1(ddlFieldForce.SelectedValue, ddlmonth.SelectedValue, ddlyear.SelectedValue, div_code);
+        dsAdminSetup2 = ds.FetchCoachingrsmupdate2(ddlFieldForce.SelectedValue, ddlmonth.SelectedValue, ddlyear.SelectedValue, div_code);
+        if (dsAdminSetup.Tables[0].Rows.Count > 0)
+        {
+            if (dsAdminSetup.Tables[0].Rows[0]["Status"].ToString() == "Yes") { rdoYes1.Checked = true; } else { rdoNo1.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[1]["Status"].ToString() == "Yes") { rdoYes2.Checked = true; } else { rdoNo2.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[2]["Status"].ToString() == "Yes") { rdoYes3.Checked = true; } else { rdoNo3.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[3]["Status"].ToString() == "Yes") { rdoYes4.Checked = true; } else { rdoNo4.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[4]["Status"].ToString() == "Yes") { rdoYes5.Checked = true; } else { rdoNo5.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[5]["Status"].ToString() == "Yes") { rdoYes6.Checked = true; } else { rdoNo6.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[6]["Status"].ToString() == "Yes") { rdoYes7.Checked = true; } else { rdoNo7.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[7]["Status"].ToString() == "Yes") { rdoYes8.Checked = true; } else { rdoNo8.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[8]["Status"].ToString() == "Yes") { rdoYes9.Checked = true; } else { rdoNo9.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[9]["Status"].ToString() == "Yes") { rdoYes10.Checked = true; } else { rdoNo10.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[10]["Status"].ToString() == "Yes") { rdoYes11.Checked = true; } else { rdoNo11.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[11]["Status"].ToString() == "Yes") { rdoYes12.Checked = true; } else { rdoNo12.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[12]["Status"].ToString() == "Yes") { rdoYes13.Checked = true; } else { rdoNo13.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[13]["Status"].ToString() == "Yes") { rdoYes14.Checked = true; } else { rdoNo14.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[14]["Status"].ToString() == "Yes") { rdoYes15.Checked = true; } else { rdoNo15.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[15]["Status"].ToString() == "Yes") { rdoYes16.Checked = true; } else { rdoNo16.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[16]["Status"].ToString() == "Yes") { rdoYes17.Checked = true; } else { rdoNo17.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[17]["Status"].ToString() == "Yes") { rdoYes18.Checked = true; } else { rdoNo18.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[18]["Status"].ToString() == "Yes") { rdoYes19.Checked = true; } else { rdoNo19.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[19]["Status"].ToString() == "Yes") { rdoYes20.Checked = true; } else { rdoNo20.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[20]["Status"].ToString() == "Yes") { rdoYes21.Checked = true; } else { rdoNo21.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[21]["Status"].ToString() == "Yes") { rdoYes22.Checked = true; } else { rdoNo22.Checked = true; }
+            if (dsAdminSetup.Tables[0].Rows[22]["Status"].ToString() == "Yes") { rdoYes23.Checked = true; } else { rdoNo23.Checked = true; }
+             
+            if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Outstanding") { rdoutstand.Checked = true; }
+            else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Excellent") { rdoexct.Checked = true; }
+            else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Very Good") { rdovgd.Checked = true; }
+            else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Good") { rdogd.Checked = true; }
+            else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Average") { rdoaverg.Checked = true; }
+            //txtareaImprove.InnerText = dsAdminSetup.Tables[0].Rows[0]["Improvement"].ToString();
+
+            txtindstartdate.Text = dsAdminSetup.Tables[0].Rows[0]["Induction_Starting_Date"].ToString();
+            txtindenddate.Text = dsAdminSetup.Tables[0].Rows[0]["Induction_End_Date"].ToString();
+
+            lblindstart.Visible = true;
+            txtindstartdate.Visible = true;
+            lblindend.Visible = true;
+            txtindenddate.Visible = true;
+            txtindstartdate.Enabled = false;
+            txtindenddate.Enabled = false;
+
+            table2.Visible = true;
+            tblrateTm.Visible = true;
+            tblupdaterateTm.Visible = true;
+            btnsave.Visible = true;
+        }
+        else if (dsAdminSetup1.Tables[0].Rows.Count > 0)
+        {
+            dsAdminSetup = ds.FetchCoachingrsmget(ddlFieldForce.SelectedValue, ddlmonth.SelectedValue, ddlyear.SelectedValue, div_code);
+            if (dsAdminSetup.Tables[0].Rows.Count > 0)
+            {
+                if (dsAdminSetup.Tables[0].Rows[0]["Status"].ToString() == "Yes") { rdoYes1.Checked = true; } else { rdoNo1.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[1]["Status"].ToString() == "Yes") { rdoYes2.Checked = true; } else { rdoNo2.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[2]["Status"].ToString() == "Yes") { rdoYes3.Checked = true; } else { rdoNo3.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[3]["Status"].ToString() == "Yes") { rdoYes4.Checked = true; } else { rdoNo4.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[4]["Status"].ToString() == "Yes") { rdoYes5.Checked = true; } else { rdoNo5.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[5]["Status"].ToString() == "Yes") { rdoYes6.Checked = true; } else { rdoNo6.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[6]["Status"].ToString() == "Yes") { rdoYes7.Checked = true; } else { rdoNo7.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[7]["Status"].ToString() == "Yes") { rdoYes8.Checked = true; } else { rdoNo8.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[8]["Status"].ToString() == "Yes") { rdoYes9.Checked = true; } else { rdoNo9.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[9]["Status"].ToString() == "Yes") { rdoYes10.Checked = true; } else { rdoNo10.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[10]["Status"].ToString() == "Yes") { rdoYes11.Checked = true; } else { rdoNo11.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[11]["Status"].ToString() == "Yes") { rdoYes12.Checked = true; } else { rdoNo12.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[12]["Status"].ToString() == "Yes") { rdoYes13.Checked = true; } else { rdoNo13.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[13]["Status"].ToString() == "Yes") { rdoYes14.Checked = true; } else { rdoNo14.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[14]["Status"].ToString() == "Yes") { rdoYes15.Checked = true; } else { rdoNo15.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[15]["Status"].ToString() == "Yes") { rdoYes16.Checked = true; } else { rdoNo16.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[16]["Status"].ToString() == "Yes") { rdoYes17.Checked = true; } else { rdoNo17.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[17]["Status"].ToString() == "Yes") { rdoYes18.Checked = true; } else { rdoNo18.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[18]["Status"].ToString() == "Yes") { rdoYes19.Checked = true; } else { rdoNo19.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[19]["Status"].ToString() == "Yes") { rdoYes20.Checked = true; } else { rdoNo20.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[20]["Status"].ToString() == "Yes") { rdoYes21.Checked = true; } else { rdoNo21.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[21]["Status"].ToString() == "Yes") { rdoYes22.Checked = true; } else { rdoNo22.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[22]["Status"].ToString() == "Yes") { rdoYes23.Checked = true; } else { rdoNo23.Checked = true; }
+                 
+                if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Outstanding") { rdoutstand.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Excellent") { rdoexct.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Very Good") { rdovgd.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Good") { rdogd.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Average") { rdoaverg.Checked = true; }
+
+                if (dsAdminSetup.Tables[0].Rows[0]["RSM_Satisfaction_Score"].ToString() == "Extremely Satisfied") { rdoextrem.Checked = true; rdosomewht.Enabled = false; rdonotsatis.Enabled = false; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["RSM_Satisfaction_Score"].ToString() == "SomeWhat Satisfied") { rdosomewht.Checked = true; rdoextrem.Enabled = false; rdonotsatis.Enabled = false; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["RSM_Satisfaction_Score"].ToString() == "Not Satisfied") { rdonotsatis.Checked = true; rdoextrem.Enabled = false; rdosomewht.Enabled = false; }
+                txtareaselfImprove.InnerText = dsAdminSetup.Tables[0].Rows[0]["RSM_Self_Improvement"].ToString();
+                //txtareaImprove.InnerText = dsAdminSetup.Tables[0].Rows[0]["Improvement"].ToString();
+
+                txtindstartdate.Text = dsAdminSetup.Tables[0].Rows[0]["Induction_Starting_Date"].ToString();
+                txtindenddate.Text = dsAdminSetup.Tables[0].Rows[0]["Induction_End_Date"].ToString();
+
+                lblindstart.Visible = true;
+                txtindstartdate.Visible = true;
+                lblindend.Visible = true;
+                txtindenddate.Visible = true;
+                txtindstartdate.Enabled = false;
+                txtindenddate.Enabled = false;
+            }
+            table2.Visible = true;
+            tblrateTm.Visible = true;
+            tblupdaterateTm.Visible = true;
+            txtareaselfImprove.Disabled = true;
+            lblImprove.Visible = false;
+            txtareaImprove.Visible = false;
+            rdoextrem.Enabled = false;
+            rdosomewht.Enabled = false;
+            rdonotsatis.Enabled = false;
+            btnsave.Visible = false;
+            lblnorec.Visible = true;
+
+
+        }
+        else if (dsAdminSetup2.Tables[0].Rows.Count > 0)
+        {
+            dsAdminSetup = ds.FetchCoachingrsmget1(ddlFieldForce.SelectedValue, ddlmonth.SelectedValue, ddlyear.SelectedValue, div_code);
+            if (dsAdminSetup.Tables[0].Rows.Count > 0)
+            {
+                if (dsAdminSetup.Tables[0].Rows[0]["Status"].ToString() == "Yes") { rdoYes1.Checked = true; } else { rdoNo1.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[1]["Status"].ToString() == "Yes") { rdoYes2.Checked = true; } else { rdoNo2.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[2]["Status"].ToString() == "Yes") { rdoYes3.Checked = true; } else { rdoNo3.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[3]["Status"].ToString() == "Yes") { rdoYes4.Checked = true; } else { rdoNo4.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[4]["Status"].ToString() == "Yes") { rdoYes5.Checked = true; } else { rdoNo5.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[5]["Status"].ToString() == "Yes") { rdoYes6.Checked = true; } else { rdoNo6.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[6]["Status"].ToString() == "Yes") { rdoYes7.Checked = true; } else { rdoNo7.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[7]["Status"].ToString() == "Yes") { rdoYes8.Checked = true; } else { rdoNo8.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[8]["Status"].ToString() == "Yes") { rdoYes9.Checked = true; } else { rdoNo9.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[9]["Status"].ToString() == "Yes") { rdoYes10.Checked = true; } else { rdoNo10.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[10]["Status"].ToString() == "Yes") { rdoYes11.Checked = true; } else { rdoNo11.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[11]["Status"].ToString() == "Yes") { rdoYes12.Checked = true; } else { rdoNo12.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[12]["Status"].ToString() == "Yes") { rdoYes13.Checked = true; } else { rdoNo13.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[13]["Status"].ToString() == "Yes") { rdoYes14.Checked = true; } else { rdoNo14.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[14]["Status"].ToString() == "Yes") { rdoYes15.Checked = true; } else { rdoNo15.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[15]["Status"].ToString() == "Yes") { rdoYes16.Checked = true; } else { rdoNo16.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[16]["Status"].ToString() == "Yes") { rdoYes17.Checked = true; } else { rdoNo17.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[17]["Status"].ToString() == "Yes") { rdoYes18.Checked = true; } else { rdoNo18.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[18]["Status"].ToString() == "Yes") { rdoYes19.Checked = true; } else { rdoNo19.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[19]["Status"].ToString() == "Yes") { rdoYes20.Checked = true; } else { rdoNo20.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[20]["Status"].ToString() == "Yes") { rdoYes21.Checked = true; } else { rdoNo21.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[21]["Status"].ToString() == "Yes") { rdoYes22.Checked = true; } else { rdoNo22.Checked = true; }
+                if (dsAdminSetup.Tables[0].Rows[22]["Status"].ToString() == "Yes") { rdoYes23.Checked = true; } else { rdoNo23.Checked = true; }
+                
+                if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Outstanding") { rdoutstand.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Excellent") { rdoexct.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Very Good") { rdovgd.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Good") { rdogd.Checked = true; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["Induction_Rate"].ToString() == "Average") { rdoaverg.Checked = true; }
+                txtareaImprove.InnerText = dsAdminSetup.Tables[0].Rows[0]["Improvement"].ToString();
+                if (dsAdminSetup.Tables[0].Rows[0]["RSM_Satisfaction_Score"].ToString() == "Extremely Satisfied") { rdoextrem.Checked = true; rdosomewht.Enabled = false; rdonotsatis.Enabled = false; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["RSM_Satisfaction_Score"].ToString() == "SomeWhat Satisfied") { rdosomewht.Checked = true; rdoextrem.Enabled = false; rdonotsatis.Enabled = false; }
+                else if (dsAdminSetup.Tables[0].Rows[0]["RSM_Satisfaction_Score"].ToString() == "Not Satisfied") { rdonotsatis.Checked = true; rdoextrem.Enabled = false; rdosomewht.Enabled = false; }
+                txtareaselfImprove.InnerText = dsAdminSetup.Tables[0].Rows[0]["RSM_Self_Improvement"].ToString();
+
+                txtindstartdate.Text = dsAdminSetup.Tables[0].Rows[0]["Induction_Starting_Date"].ToString();
+                txtindenddate.Text = dsAdminSetup.Tables[0].Rows[0]["Induction_End_Date"].ToString();
+
+                lblindstart.Visible = true;
+                txtindstartdate.Visible = true;
+                lblindend.Visible = true;
+                txtindenddate.Visible = true;
+                txtindstartdate.Enabled = false;
+                txtindenddate.Enabled = false;
+            }
+            table2.Visible = true;
+            tblrateTm.Visible = true;
+            tblupdaterateTm.Visible = true;
+            lblImprove.Visible = false;
+            txtareaselfImprove.Visible = true;
+            txtareaselfImprove.Disabled = true;
+            txtareaImprove.Visible = false;
+            rdoextrem.Enabled = false;
+            rdosomewht.Enabled = false;
+            rdonotsatis.Enabled = false;
+            btnsave.Visible = false;
+            lblnorec.Visible = false;
+            lblnorecdtm.Visible = false;
+        }
+        else
+        {
+            table2.Visible = false;
+            tblrateTm.Visible = false;
+            tblupdaterateTm.Visible = false;
+            btnsave.Visible = false;
+            lblnorec.Visible = false;
+        }
+
+
+
+    }
+
+    private void getmonth_year()
+    {
+        
+
+        TourPlan tp = new TourPlan();
+        DataSet dsTP = new DataSet();
+
+        dsTP = tp.Get_TP_Edit_Year(div_code);
+        if (dsTP.Tables[0].Rows.Count > 0)
+        {
+            for (int k = Convert.ToInt16(dsTP.Tables[0].Rows[0]["Year"]); k <= DateTime.Now.Year + 1; k++)
+            {
+                ddlyear.Items.Add(k.ToString());
+            }
+
+            ddlyear.Text = DateTime.Now.Year.ToString(); 
+            ddlmonth.SelectedValue = DateTime.Now.Month.ToString();
+             
+        }
+    }
+    private void FillMRManagers()
+    {
+        SalesForce sf = new SalesForce();
+
+        dsSalesForce = sf.SalesForceListMgrGet_RSM(Sf_Code, div_code);
+
+        if (dsSalesForce.Tables[0].Rows.Count > 0)
+        {
+            ddlFieldForce.DataTextField = "sf_name";
+            ddlFieldForce.DataValueField = "sf_code";
+            ddlFieldForce.DataSource = dsSalesForce;
+            ddlFieldForce.DataBind();
+        }
+    }
+    protected void btnsave_click(object sender, EventArgs e)
+    {
+        int iReturn = -1;
+        SalesForce sf1 = new SalesForce();
+        string constr = ConfigurationManager.ConnectionStrings["Ereportcon"].ConnectionString;
+        using (SqlConnection connection = new SqlConnection(constr))
+        {
+            SqlCommand command = connection.CreateCommand();
+            string NewSl_No = string.Empty;
+            DataSet ds_NewSl_No = new DataSet();
+            command.CommandText = " select distinct(b.Trans_Sl_No) from Trans_Induction_Head_ZSM_To_RSM a inner join Trans_Induction_Detail_ZSM_To_RSM b on a.trans_sl_no=b.trans_sl_no " +
+                                   " where a.To_Sf_Code = '" + ddlFieldForce.SelectedValue + "' and a.Month = '" + ddlmonth.SelectedValue + "' and a.year = '" + ddlyear.SelectedValue + "' ";
+            SqlDataAdapter daNewSl_No = new SqlDataAdapter(command);
+            daNewSl_No.Fill(ds_NewSl_No);
+            if (ds_NewSl_No.Tables[0].Rows.Count > 0)
+            {
+                NewSl_No = ds_NewSl_No.Tables[0].Rows[0]["Trans_Sl_No"].ToString();
+            }
+
+            string SatisfiedScore = string.Empty;
+            if (rdoextrem.Checked) { SatisfiedScore = "Extremely Satisfied"; }
+            else if (rdosomewht.Checked) { SatisfiedScore = "SomeWhat Satisfied"; }
+            else if (rdonotsatis.Checked) { SatisfiedScore = "Not Satisfied"; }
+            string txtselfImprove = txtareaselfImprove.InnerText;
+
+
+            iReturn = sf1.InsertCoaching_RSMupdate(NewSl_No, div_code, ddlmonth.SelectedValue, ddlyear.SelectedValue, SatisfiedScore, txtselfImprove);
+        }
+        ClientScript.RegisterStartupScript(GetType(), "Message", "<SCRIPT LANGUAGE='javascript'>alert('Updated Successfully');window.location ='Induction_Format_View_RSM_Updation.aspx';</script>");
+    }
+}

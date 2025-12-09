@@ -1,0 +1,19 @@
+<div>
+	<table class="table" cellspacing="0" rules="all" border="1" id="grdPrimary" style="width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:Teal;">
+			<th scope="col">Sl_No</th><th scope="col">Employee_ID</th><th scope="col">Input_Code</th><th scope="col">Input_Name</th><th scope="col">Pack</th><th scope="col">Input_Rate</th><th scope="col">Input_Qty</th><th scope="col">Excel_Row_No</th><th scope="col">Remarks</th>
+		</tr><tr>
+			<td>182</td><td>17540</td><td>MDL202507080001</td><td>R.B.TONE DELMONTE JUICE SET OF 6</td><td>1</td><td>230</td><td>2</td><td>183</td><td>Employee ID Not Matched</td>
+		</tr><tr class="alt">
+			<td>1201</td><td>17540</td><td>MDL202504170001</td><td>N1 BABY NEST SET OF 3 WITH SOAP</td><td>1</td><td>655</td><td>4</td><td>1202</td><td>Employee ID Not Matched</td>
+		</tr><tr>
+			<td>1202</td><td>17540</td><td>MDL202506030002</td><td>N1 CARTOON ERASER</td><td>1</td><td>98</td><td>4</td><td>1203</td><td>Employee ID Not Matched</td>
+		</tr><tr class="alt">
+			<td>1203</td><td>17540</td><td>MDL202508310003</td><td>N1 ESBEDA FEMALE TOTE BAG &amp; MALE SLING BAG</td><td>1</td><td>999</td><td>3</td><td>1204</td><td>Employee ID Not Matched</td>
+		</tr><tr>
+			<td>1204</td><td>17540</td><td>MDL202509100001</td><td>N1 NIRMALAYA DIWALI KIT</td><td>1</td><td>167</td><td>30</td><td>1205</td><td>Employee ID Not Matched</td>
+		</tr><tr class="alt">
+			<td>1205</td><td>17540</td><td>P5212          </td><td>CRM TRIDENT DOUBLE REVERSIBLE DOHAR</td><td>1</td><td>745</td><td>2</td><td>1206</td><td>Employee ID Not Matched</td>
+		</tr>
+	</table>
+</div>

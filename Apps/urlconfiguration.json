@@ -1,0 +1,14 @@
+[{
+	"key":"FDC1711",
+	"name":"FDC INDIA PVT LTD",
+	"config":{
+		"ip" : "85.195.87.22",
+		"port":"8080",
+		"url":"saneMobileGatewaySQL-Sanffe-Edetailing-v2.0",
+		"division":"2",
+		"bgimg":"eDetCompImg/DEMO2903BG.png",
+		"logoimg":"eDetCompImg/DEMO2903IC.png"
+	}
+	
+}
+]

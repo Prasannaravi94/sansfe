@@ -1,0 +1,9 @@
+<div>
+	<table class="table" cellspacing="0" rules="all" border="1" id="grdPrimary" style="width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:Teal;">
+			<th scope="col">Sl_No</th><th scope="col">Employee_ID</th><th scope="col">Input_Code</th><th scope="col">Input_Name</th><th scope="col">Pack</th><th scope="col">Input_Rate</th><th scope="col">Input_Qty</th><th scope="col">Excel_Row_No</th><th scope="col">Remarks</th>
+		</tr><tr>
+			<td>74</td><td>17502</td><td>MDL202510270001</td><td>VAZOKARE REID N TAYLOR MODI JACKET</td><td>1</td><td>975</td><td>5</td><td>75</td><td>Employee ID Not Matched</td>
+		</tr>
+	</table>
+</div>

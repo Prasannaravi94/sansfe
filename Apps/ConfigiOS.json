@@ -1,0 +1,15 @@
+[
+{
+	"key":"FDC1127",
+	"config":{
+		"weburl" : "http://sanffe.info/",
+		"baseurl":"iOSServer/db.php?axn=",
+		"slideurl":"Edetailing_files/FD/download/",
+		"reportUrl":"iOSServer/DetailingReport/",
+		"division":"2",
+		"bgimg":"iOSServer/eDetCompImg/FDC1127BG.png",
+		"logoimg":"iOSServer/eDetCompImg/FDC1127IC.png"
+	}
+	
+}
+]
